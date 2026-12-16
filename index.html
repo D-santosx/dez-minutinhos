@@ -95,6 +95,18 @@
     <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C2452A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Recebe o PDF na hora</div>
   </div>
 
+  <section id="natal">
+    <div class="combo" style="border-color:#C2452A">
+      <span class="ribbon" style="background:#C2452A;color:#fff">Especial de Natal</span>
+      <div class="prod" style="padding:0;margin:0"><div class="top"><img src="ferias/capa-natal.png" alt="Capa do Natal pra colorir">
+        <div><h3 style="font-size:24px">Natal pra colorir</h3><p>20 desenhos de Natal, uma página pra desenhar o presente dos sonhos e cartões pra pintar e dar pros avós. 24 páginas. Idade: 3 a 6 anos.</p><div class="pr">R$ 9,90</div></div></div>
+        <div class="mini"><img src="ferias/natal-p4.png" alt="Página de exemplo: Papai Noel pra colorir" loading="lazy"><img src="ferias/natal-p24.png" alt="Página de exemplo: cartões de Natal pra pintar" loading="lazy"></div>
+        <a class="btn wa" data-produto="natal" href="#">Quero o de Natal pelo WhatsApp</a>
+        <p style="text-align:center;margin-top:12px;font-weight:800;color:#1B3A57">Ou leve de presente comprando o combo até 25/12 👇</p>
+      </div>
+    </div>
+  </section>
+
   <section id="combo">
     <h2>Combo completo: os 4 kits</h2>
     <p class="sub">Tudo o que a gente já criou, num pagamento só.</p>
@@ -112,6 +124,7 @@
         <li><span class="ck">✓</span>Serve dos 3 aos 6 anos: cresce junto com a criança</li>
         <li><span class="ck">✓</span>Trabalha coordenação, atenção, números e o começo da leitura</li>
         <li><span class="ck">✓</span>Você economiza R$ 21,60 em relação a comprar um por um</li>
+        <li><span class="ck" style="background:#C2452A">★</span><b>Até 25/12: o Natal pra colorir vai de presente no combo</b></li>
       </ul>
       <table class="compare">
         <tr><td>Kit de Férias (34 páginas)</td><td>R$ 19,90</td></tr>
@@ -123,7 +136,7 @@
       <div class="price">
         <div class="from">No combo, os 4 kits saem por</div>
         <div class="now">R$ 47</div>
-        <span class="save">Pagamento por Pix, PDF na hora</span>
+        <span class="save">+ Natal pra colorir de presente até 25/12</span>
       </div>
       <a class="btn wa" data-produto="combo" href="#">Quero o combo pelo WhatsApp</a>
     </div>
@@ -196,7 +209,8 @@
   const FALLBACK = "https://ig.me/m/dez.minutinhos";
 
   const PRODUTOS = {
-    combo:   {nome: "Combo completo (4 kits)", preco: "R$ 47,00"},
+    combo:   {nome: "Combo completo (4 kits + Natal pra colorir de presente)", preco: "R$ 47,00"},
+    natal:   {nome: "Natal pra colorir", preco: "R$ 9,90"},
     ferias:  {nome: "Kit de Férias: 30 dias de atividades", preco: "R$ 19,90", desc: "30 atividades diferentes, uma por dia, com calendário e certificado no final. 34 páginas.", capa: "ferias/ferias-p1.png", prev: ["ferias/ferias-p16.png", "ferias/ferias-p23.png"], idade: "3 a 6 anos"},
     abc:     {nome: "Alfabetização Brincando", preco: "R$ 27,90", desc: "De A a Z: cobrir o pontilhado, figura de cada letra e caça-letra. 56 páginas.", capa: "ferias/capa-abc.png", prev: ["ferias/abc-p4.png", "ferias/abc-p5.png"], idade: "4 a 6 anos"},
     colorir: {nome: "Livro de colorir", preco: "R$ 12,90", desc: "30 desenhos com traço grosso, fáceis pra mãozinhas pequenas. 32 páginas.", capa: "ferias/capa-colorir.png", prev: ["ferias/colorir-p3.png", "ferias/colorir-p25.png"], idade: "3 a 6 anos"},
