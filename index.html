@@ -136,9 +136,9 @@
       <div class="price">
         <div class="from">No combo, os 4 kits saem por</div>
         <div class="now">R$ 47</div>
-        <span class="save">+ Natal pra colorir de presente até 25/12</span>
+        <span class="save">+ Natal pra colorir de presente até 25/12</span><div style="margin-top:8px;font-size:14px;font-weight:800;color:#4A6076">Pix ou cartão • PDF no seu e-mail na hora</div>
       </div>
-      <a class="btn wa" data-produto="combo" href="#">Quero o combo pelo WhatsApp</a>
+      <a class="btn wa" data-produto="combo" href="#">Quero o combo agora</a>
     </div>
   </section>
 
@@ -172,7 +172,7 @@
         <h3 id="doneTitle" style="font-size:24px;font-weight:900;margin:6px 0">Pronto, seu kit chegou!</h3>
         <a class="btn teal" href="https://raw.githubusercontent.com/D-santosx/dez-minutinhos/main/kit/kit-gratis-10-minutinhos.pdf" download>Baixar o kit grátis (PDF)</a>
         <p class="sub" style="margin-top:16px">Gostou? O combo com os 4 kits sai por R$ 47.</p>
-        <a class="btn wa" data-produto="combo" href="#">Quero o combo pelo WhatsApp</a>
+        <a class="btn wa" data-produto="combo" href="#">Quero o combo agora</a>
       </div>
     </div>
   </section>
@@ -199,7 +199,7 @@
   <p class="fine">Usamos seu nome e e-mail só pra falar sobre os kits do 10 minutinhos em casa. Não compartilhamos com ninguém.<br><a href="https://www.instagram.com/dez.minutinhos/" style="color:#1B3A57;font-weight:900">@dez.minutinhos</a></p>
 </main>
 
-<div class="sticky"><span>4 kits por R$ 47</span><a data-produto="combo" href="#">Comprar pelo WhatsApp</a></div>
+<div class="sticky"><span>4 kits por R$ 47</span><a data-produto="combo" href="#">Comprar o combo</a></div>
 
 <script>
   // ====== CONFIGURAÇÃO ======
@@ -209,7 +209,7 @@
   const FALLBACK = "https://ig.me/m/dez.minutinhos";
 
   const PRODUTOS = {
-    combo:   {nome: "Combo completo (4 kits + Natal pra colorir de presente)", preco: "R$ 47,00"},
+    combo:   {nome: "Combo completo (4 kits + Natal pra colorir de presente)", preco: "R$ 47,00", kiwify: "https://pay.kiwify.com.br/9kX5qBc"},
     natal:   {nome: "Natal pra colorir", preco: "R$ 9,90"},
     ferias:  {nome: "Kit de Férias: 30 dias de atividades", preco: "R$ 19,90", desc: "30 atividades diferentes, uma por dia, com calendário e certificado no final. 34 páginas.", capa: "ferias/ferias-p1.png", prev: ["ferias/ferias-p16.png", "ferias/ferias-p23.png"], idade: "3 a 6 anos"},
     abc:     {nome: "Alfabetização Brincando", preco: "R$ 27,90", desc: "De A a Z: cobrir o pontilhado, figura de cada letra e caça-letra. 56 páginas.", capa: "ferias/capa-abc.png", prev: ["ferias/abc-p4.png", "ferias/abc-p5.png"], idade: "4 a 6 anos"},
@@ -219,6 +219,7 @@
 
   function link(id) {
     const p = PRODUTOS[id];
+    if (p.kiwify) return p.kiwify;
     const txt = `Oi! Vim pelo site do 10 minutinhos e quero comprar: ${p.nome} (${p.preco}). Como faço o Pix?`;
     return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}` : FALLBACK;
   }
