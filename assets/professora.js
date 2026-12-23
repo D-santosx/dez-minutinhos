@@ -137,7 +137,7 @@ const area = document.getElementById("area"), box = document.getElementById("are
 const hoje = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 function desenharArea() {
   if (!logado) { document.getElementById("cta-amostra").href = "entrar.html?volta=professora"; return; }
-  document.getElementById("nav-conta").innerHTML = `<button class="link-sair" id="sair">Sair</button>`;
+  document.getElementById("nav-conta").innerHTML = `<a class="link-sair" href="senha.html?volta=professora">Minha senha</a> <button class="link-sair" id="sair">Sair</button>`;
   document.getElementById("sair").onclick = async () => { await api.sair(); location.replace("professora.html"); };
   const ativas = conta?.professora ?? [];
   const algum = ativas.length > 0;

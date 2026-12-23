@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mmrixquswdkephehkozg.supabase.co wss://mmrixquswdkephehkozg.supabase.co https://api.pwnedpasswords.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha senha • 10 minutinhos em casa</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/foto-perfil.png"><link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./"><span id="logo-svg"></span><span>10 minutinhos<small>em casa</small></span></a></div></header>
+<main class="wrap" style="max-width:520px;padding-top:40px;padding-bottom:80px">
+  <div class="caixa" style="width:100%;box-shadow:var(--shadow)">
+    <span class="kicker">Minha conta</span>
+    <h1 style="font-size:34px;margin-top:8px">Minha senha</h1>
+    <p class="lead" style="font-size:17px;margin:8px 0 0">Crie uma senha para entrar sem esperar o código no e-mail. O código continua funcionando sempre que você precisar.</p>
+    <p style="font-weight:800;margin:14px 0 0">Conta: <span id="quem"></span></p>
+    <form id="f-nova" novalidate>
+      <input type="email" name="usuario" autocomplete="username" hidden>
+      <label class="campo"><span>Nova senha</span><input type="password" name="senha" autocomplete="new-password" minlength="10" maxlength="72" required aria-describedby="regras"></label>
+      <label class="campo"><span>Repita a nova senha</span><input type="password" name="senha2" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+      <ul id="regras" class="regras">
+        <li data-r="tam">Pelo menos 10 caracteres</li>
+        <li data-r="mix">Letras e números (ou um símbolo)</li>
+        <li data-r="email">Sem o seu e-mail ou o nome da marca</li>
+        <li data-r="igual">As duas senhas iguais</li>
+      </ul>
+      <p style="font-size:14px;font-weight:700;color:var(--muted);margin:6px 0 0">Dica: uma frase curta fica forte e fácil de lembrar, como "PipocaNaSala2027!". Não use a mesma senha de outro site.</p>
+      <button class="btn teal full" style="margin-top:16px">Salvar senha</button>
+      <div class="msg" role="alert"></div>
+    </form>
+    <a class="btn ghost full" style="margin-top:10px" id="voltar" href="app.html#conta">Voltar</a>
+  </div>
+</main>
+<style>.regras{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--muted,#4A6076)}
+.regras li::before{content:"○ ";color:#9AA7B3}.regras li.ok{color:var(--teal-d,#0F6159)}.regras li.ok::before{content:"✓ ";color:var(--teal,#178C80)}</style>
+<script type="module" src="assets/senha.js"></script>
+</body>
+</html>

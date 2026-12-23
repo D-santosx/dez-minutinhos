@@ -1,4 +1,4 @@
-import { DEMO, enviarCodigo, confirmarCodigo, sessao, LOGO } from "./api.js";
+import { DEMO, enviarCodigo, confirmarCodigo, entrarComSenha, sessao, LOGO } from "./api.js";
 document.getElementById("logo-svg").innerHTML = LOGO;
 const q = new URLSearchParams(location.search);
 const gratis = q.has("gratis");
@@ -8,6 +8,7 @@ if (gratis) {
   document.getElementById("titulo").textContent = "Crie sua conta grátis";
   document.getElementById("sub").textContent = "E já abra 10 atividades e 1 brincadeira sem papel hoje. Sem senha, sem cartão.";
   document.getElementById("lgpd").hidden = false;
+  document.getElementById("modo").hidden = true; // conta nova: o primeiro acesso é sempre por código
 }
 if (q.get("volta") === "professora") {
   document.getElementById("kick").textContent = "Plano Professora";
@@ -37,3 +38,30 @@ fc.addEventListener("submit", async (e) => {
   catch { m.textContent = "Código errado ou vencido. Confere ou peça outro."; }
 });
 document.getElementById("voltar").onclick = () => { fc.hidden = true; fe.hidden = false; };
+
+/* ---------- entrar com senha ---------- */
+const fs = document.getElementById("f-senha");
+function modo(m) {
+  document.querySelectorAll("#modo [data-modo]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modo === m)));
+  fc.hidden = true; fe.hidden = m !== "codigo"; fs.hidden = m !== "senha";
+  if (m === "senha" && fe.email.value && !fs.email.value) fs.email.value = fe.email.value;
+  if (m === "codigo" && fs.email.value && !fe.email.value) fe.email.value = fs.email.value;
+}
+document.getElementById("modo").addEventListener("click", (e) => { const b = e.target.closest("[data-modo]"); if (b) modo(b.dataset.modo); });
+document.getElementById("esqueci").onclick = () => modo("codigo");
+let falhas = 0;
+fs.addEventListener("submit", async (e) => {
+  e.preventDefault(); const m = fs.querySelector(".msg"); m.textContent = "";
+  const em = fs.email.value.trim().toLowerCase(), pw = fs.senha.value;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em) || !pw) { m.textContent = "Preencha o e-mail e a senha."; return; }
+  const b = fs.querySelector("button"); b.disabled = true; b.textContent = "Entrando…";
+  try { await entrarComSenha(em, pw); fs.senha.value = ""; location.replace(destino); }
+  catch (err) {
+    falhas++;
+    // Mensagem igual para e-mail inexistente e senha errada: não revela quem tem conta.
+    m.textContent = /rate|limit|many/i.test(err.message) ? "Muitas tentativas. Espere alguns minutos ou entre com o código."
+      : falhas >= 3 ? "E-mail ou senha incorretos. Se esqueceu a senha, entre com o código e crie uma nova." : "E-mail ou senha incorretos.";
+    // Pausa crescente entre tentativas no mesmo aparelho (o Supabase também limita no servidor).
+    await new Promise((r) => setTimeout(r, Math.min(8000, 800 * 2 ** (falhas - 1))));
+  } finally { b.disabled = false; b.textContent = "Entrar"; }
+});

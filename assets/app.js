@@ -175,6 +175,9 @@ const ABAS = {
             <label class="campo"><span>Idade</span><select name="idade"><option value="">Prefiro não dizer</option>${[2, 3, 4, 5, 6, 7, 8].map((n) => `<option ${p?.idade == n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
             <button class="btn teal" style="margin-top:14px">Salvar</button><div class="msg" role="status"></div>
           </form></div>
+        <div class="painel"><h3>Senha de acesso</h3>
+          <p style="font-weight:700;color:var(--muted);font-size:15px;margin-top:0">Opcional. Com senha, você entra sem esperar o código no e-mail.</p>
+          <a class="btn sm teal" href="senha.html">Criar ou trocar senha</a></div>
         <div class="painel"><h3>Seus dados</h3>
           <p style="font-weight:700;font-size:15px;margin-top:0">Guardamos só seu e-mail, compras, favoritos e o que vocês marcaram como feito. Pra baixar ou apagar seus dados, escreva pra gente.</p>
           <a class="btn sm ghost" href="privacidade.html">Política de privacidade</a></div>

@@ -89,6 +89,27 @@ export async function confirmarCodigo(email, token) {
 }
 export async function sair() { const c = await cliente(); if (c) await c.auth.signOut(); }
 
+/* ---------- senha opcional (a pessoa cria depois de entrar com código) ---------- */
+// A senha vai direto para o Supabase Auth, que guarda só o hash (bcrypt). Nunca passa pelo nosso banco.
+export async function entrarComSenha(email, senha) {
+  const c = await cliente(); if (!c) return;
+  const { error } = await c.auth.signInWithPassword({ email, password: senha }); erro(error);
+}
+export async function definirSenha(senha) {
+  const c = await cliente(); if (!c) return;
+  const { error } = await c.auth.updateUser({ password: senha }); erro(error);
+}
+// Confere se a senha já apareceu em vazamentos (Have I Been Pwned, k-anonimato:
+// só os 5 primeiros caracteres do hash SHA-1 saem do aparelho; a senha nunca é enviada).
+export async function senhaVazada(senha) {
+  const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(senha));
+  const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+  const r = await fetch(`https://api.pwnedpasswords.com/range/${hex.slice(0, 5)}`, { headers: { "Add-Padding": "true" } });
+  if (!r.ok) return null; // serviço fora do ar: não bloqueia, o Supabase ainda valida no servidor
+  const resto = hex.slice(5);
+  return (await r.text()).split("\n").some((l) => { const [suf, n] = l.trim().split(":"); return suf === resto && Number(n) > 0; });
+}
+
 /* ---------- conta e acessos ---------- */
 export async function conta() {
   const c = await cliente();
