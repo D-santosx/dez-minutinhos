@@ -1,4 +1,4 @@
-import { DEMO, sessao, ehAdmin, painelAdmin, LOGO } from "./api.js";
+import { DEMO, sessao, ehAdmin, painelAdmin, sair, LOGO } from "./api.js";
 document.getElementById("logo-svg").innerHTML = LOGO;
 const tela = document.getElementById("adm");
 const R = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -73,11 +73,12 @@ async function carregar() {
   tela.setAttribute("aria-busy", "true");
   try {
     if (DEMO) { tela.innerHTML = `<p class="vazio">O painel só funciona com a plataforma conectada.</p>`; return; }
-    if (!(await sessao())) { location.replace("entrar.html?volta=admin"); return; }
-    if (!(await ehAdmin())) { tela.innerHTML = `<h1>Área restrita</h1><p class="sub">Esta página é só para a administração do 10 minutinhos.</p><a class="btn" href="./">Voltar ao site</a>`; return; }
+    if (!(await sessao())) { location.replace("entrar.html"); return; }
+    if (!(await ehAdmin())) { location.replace("./"); return; }
     desenhar(await painelAdmin());
   } catch { tela.innerHTML = `<h1>Não deu para carregar</h1><p class="sub">Confira a internet e toque em Atualizar.</p>`; }
   finally { tela.removeAttribute("aria-busy"); }
 }
 document.getElementById("atualizar").onclick = carregar;
+document.getElementById("sair").onclick = async () => { await sair(); location.replace("./"); };
 carregar();

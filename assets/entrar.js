@@ -1,8 +1,10 @@
-import { DEMO, enviarCodigo, confirmarCodigo, entrarComSenha, sessao, LOGO } from "./api.js";
+import { DEMO, enviarCodigo, confirmarCodigo, entrarComSenha, sessao, ehAdmin, LOGO } from "./api.js";
 document.getElementById("logo-svg").innerHTML = LOGO;
 const q = new URLSearchParams(location.search);
 const gratis = q.has("gratis");
-const destino = q.get("volta") === "professora" ? "professora.html" : q.get("volta") === "admin" ? "admin.html" : "app.html";
+const destino = q.get("volta") === "professora" ? "professora.html" : "app.html";
+// Quem é da administração vai direto para o painel; para os outros, nada muda.
+const seguir = async () => location.replace((await ehAdmin().catch(() => false)) ? "admin.html" : destino);
 if (gratis) {
   document.getElementById("kick").textContent = "Kit grátis";
   document.getElementById("titulo").textContent = "Crie sua conta grátis";
@@ -15,7 +17,7 @@ if (q.get("volta") === "professora") {
   document.getElementById("titulo").textContent = "Entrar na área da professora";
 }
 if (DEMO) { location.replace(destino + (location.search || "")); }
-else if (await sessao()) location.replace(destino);
+else if (await sessao()) await seguir();
 
 const fe = document.getElementById("f-email"), fc = document.getElementById("f-codigo");
 if (q.get("email")) fe.email.value = q.get("email");
@@ -34,7 +36,7 @@ fc.addEventListener("submit", async (e) => {
   e.preventDefault(); const m = fc.querySelector(".msg"); m.textContent = "";
   const cod = fc.codigo.value.replace(/\D/g, "");
   if (cod.length < 6 || cod.length > 8) { m.textContent = "Confira o código: são só números, do jeito que chegou no e-mail."; return; }
-  try { await confirmarCodigo(email, cod); location.replace(destino); }
+  try { await confirmarCodigo(email, cod); await seguir(); }
   catch { m.textContent = "Código errado ou vencido. Confere ou peça outro."; }
 });
 document.getElementById("voltar").onclick = () => { fc.hidden = true; fe.hidden = false; };
@@ -55,7 +57,7 @@ fs.addEventListener("submit", async (e) => {
   const em = fs.email.value.trim().toLowerCase(), pw = fs.senha.value;
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em) || !pw) { m.textContent = "Preencha o e-mail e a senha."; return; }
   const b = fs.querySelector("button"); b.disabled = true; b.textContent = "Entrando…";
-  try { await entrarComSenha(em, pw); fs.senha.value = ""; location.replace(destino); }
+  try { await entrarComSenha(em, pw); fs.senha.value = ""; await seguir(); }
   catch (err) {
     falhas++;
     // Mensagem igual para e-mail inexistente e senha errada: não revela quem tem conta.
