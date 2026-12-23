@@ -2,7 +2,7 @@ import { DEMO, enviarCodigo, confirmarCodigo, entrarComSenha, sessao, LOGO } fro
 document.getElementById("logo-svg").innerHTML = LOGO;
 const q = new URLSearchParams(location.search);
 const gratis = q.has("gratis");
-const destino = q.get("volta") === "professora" ? "professora.html" : "app.html";
+const destino = q.get("volta") === "professora" ? "professora.html" : q.get("volta") === "admin" ? "admin.html" : "app.html";
 if (gratis) {
   document.getElementById("kick").textContent = "Kit grátis";
   document.getElementById("titulo").textContent = "Crie sua conta grátis";
@@ -26,7 +26,7 @@ fe.addEventListener("submit", async (e) => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { m.textContent = "Confere o e-mail."; return; }
   if (gratis && !fe.ok.checked) { m.textContent = "Marca a caixinha pra gente poder te mandar o código e o kit."; return; }
   const b = fe.querySelector("button"); b.disabled = true; b.textContent = "Enviando…";
-  try { await enviarCodigo(email); document.getElementById("pra").textContent = email; fe.hidden = true; fc.hidden = false; fc.codigo.focus(); }
+  try { await enviarCodigo(email, gratis && fe.ok.checked); document.getElementById("pra").textContent = email; fe.hidden = true; fc.hidden = false; fc.codigo.focus(); }
   catch (err) { m.textContent = /rate|limit/i.test(err.message) ? "Muitas tentativas. Espera um minutinho e tenta de novo." : "Não deu certo agora. Tenta de novo."; }
   finally { b.disabled = false; b.textContent = "Receber código"; }
 });

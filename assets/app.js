@@ -16,6 +16,7 @@ async function carregar() {
   const [itens, conta, fav, feitos, perfil, historias, dicas, planos, brincadeiras] = await Promise.all([
     api.catalogo(), api.conta(), api.favoritos(), api.feitos(), api.perfil(), api.historiasVitrine(), api.dicas(), api.planos(), api.brincadeiras()]);
   Object.assign(estado, { itens, conta, favoritos: fav, feitos, perfil, historias, dicas, planos, brincadeiras });
+  api.ehAdmin().then((a) => { estado.admin = a; if (a) chipPlano(); }).catch(() => {});
   if (!estado.filtro.idade && perfil?.idade) estado.filtro.idade = String(perfil.idade);
 }
 await carregar();
@@ -197,7 +198,8 @@ function ir(aba, foco = true) {
 }
 function chipPlano() {
   document.getElementById("plano-chip").innerHTML = (estado.conta.clube_ativo ? `<span class="tag" style="margin:0">Clube ativo</span>` : "")
-    + ((estado.conta.professora ?? []).length ? ` <a class="btn sm teal" href="professora.html">Área da professora</a>` : "");
+    + ((estado.conta.professora ?? []).length ? ` <a class="btn sm teal" href="professora.html">Área da professora</a>` : "")
+    + (estado.admin ? ` <a class="btn sm navy" href="admin.html">Administração</a>` : "");
 }
 document.querySelector(".abas").addEventListener("click", (e) => { const b = e.target.closest(".aba"); if (b) ir(b.dataset.aba); });
 

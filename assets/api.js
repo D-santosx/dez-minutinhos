@@ -79,9 +79,19 @@ export async function sessao() {
   const { data } = await c.auth.getSession();
   return data.session ? { email: data.session.user.email, id: data.session.user.id } : null;
 }
-export async function enviarCodigo(email) {
+export async function enviarCodigo(email, aceitaEmail = false) {
   const c = await cliente(); if (!c) return;
-  const { error } = await c.auth.signInWithOtp({ email, options: { shouldCreateUser: true } }); erro(error);
+  // O aceite de e-mails de marketing fica registrado na conta, com data (LGPD).
+  const data = aceitaEmail ? { aceita_email: true, aceite_em: new Date().toISOString() } : undefined;
+  const { error } = await c.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data } }); erro(error);
+}
+export async function ehAdmin() {
+  const c = await cliente(); if (!c) return false;
+  const { data, error } = await c.rpc("eh_admin"); return !error && data === true;
+}
+export async function painelAdmin() {
+  const c = await cliente(); if (!c) return null;
+  const { data, error } = await c.rpc("painel_admin"); erro(error); return data;
 }
 export async function confirmarCodigo(email, token) {
   const c = await cliente(); if (!c) return;
