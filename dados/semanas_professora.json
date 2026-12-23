@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "pre-escola-amostra",
+  "trilha": "Pré-escola",
+  "colecao": "Professora • Pré-escola",
+  "numero": 0,
+  "titulo": "Amostra grátis • Quem sou eu?",
+  "resumo": "Capa, visão geral, rotina, a aula 1 completa e uma atividade, para conhecer o formato.",
+  "paginas": 6,
+  "gratis": true,
+  "arquivo": "professora/pre-escola-amostra.pdf",
+  "publicado_em": "2026-12-19"
+ },
+ {
+  "slug": "alfabetizacao-amostra",
+  "trilha": "Alfabetização",
+  "colecao": "Professora • Alfabetização",
+  "numero": 0,
+  "titulo": "Amostra grátis • Quem sou eu?",
+  "resumo": "Capa, visão geral, sondagem de escrita, a aula 1 completa e uma atividade, para conhecer o formato.",
+  "paginas": 7,
+  "gratis": true,
+  "arquivo": "professora/alfabetizacao-amostra.pdf",
+  "publicado_em": "2026-12-19"
+ },
+ {
+  "slug": "pre-escola-semana-01",
+  "trilha": "Pré-escola",
+  "colecao": "Professora • Pré-escola",
+  "numero": 1,
+  "titulo": "Semana 1 • Quem sou eu?",
+  "resumo": "Acolhida e identidade: nome, corpo, gostos, história e combinados. 5 aulas, rotina, história original, 6 materiais de apoio, bilhete e ficha de observação.",
+  "paginas": 22,
+  "gratis": false,
+  "arquivo": "professora/pre-escola-semana-01.pdf",
+  "publicado_em": "2026-12-19"
+ },
+ {
+  "slug": "alfabetizacao-semana-01",
+  "trilha": "Alfabetização",
+  "colecao": "Professora • Alfabetização",
+  "numero": 1,
+  "titulo": "Semana 1 • Quem sou eu?",
+  "resumo": "O nome como ponto de partida da alfabetização: letras, sílabas, pesquisa com gráfico, linha do tempo e combinados. Inclui sondagem de escrita, história original, 7 atividades e gabarito.",
+  "paginas": 26,
+  "gratis": false,
+  "arquivo": "professora/alfabetizacao-semana-01.pdf",
+  "publicado_em": "2026-12-19"
+ }
+]

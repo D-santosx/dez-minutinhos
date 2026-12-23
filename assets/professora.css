@@ -1,0 +1,189 @@
+/* Plano Professora — cores, fonte e botões da marca 10 minutinhos; conceito: o caderno de planejamento. */
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-display: swap }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF }
+@font-face { font-family: "Caveat"; src: url("fonts/caveat-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap }
+
+:root {
+  --papel: #FFFFFF;
+  --creme: #FFF7EC;        /* creme da marca */
+  --pauta: #CFE7E3;        /* pauta em verde-água claro (teal da marca) */
+  --margem: #E05C3D;       /* coral da marca = margem do caderno */
+  --tinta: #1B3A57;        /* azul-marinho da marca = tinta */
+  --tinta-escura: #1B3A57;
+  --verde: #0F6159;        /* teal escuro da marca */
+  --coral-d: #C2452A;      /* botão principal da marca */
+  --grafite: #1B3A57;
+  --apagado: #4A6076;
+  --marca-texto: #FFE9A8;  /* amarelo claro da marca */
+  --amarelo: #F2B705;
+  --cinza: #FFF7EC;
+  --linha: 34px;
+}
+
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
+body { margin: 0; background: var(--papel); color: var(--grafite); font: 600 18px/1.55 "Nunito", system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+h1, h2, h3, h4 { color: var(--tinta-escura); line-height: 1.12; margin: 0; font-weight: 900 }
+h2 { font-size: clamp(28px, 3.2vw, 36px); letter-spacing: -.01em }
+p { margin: 0 0 .9em }
+a { color: var(--tinta) }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px }
+.pular { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: #fff; padding: 8px 12px; z-index: 99 }
+.pular:focus { left: 8px }
+.faixa { width: min(1160px, 100% - 40px); margin: 0 auto }
+.faixa.estreita { width: min(760px, 100% - 40px) }
+.mao { font-family: "Caveat", cursive; font-weight: 600 }
+
+/* topo */
+.topo { border-bottom: 1px solid #EFE6D8; background: #fff; position: sticky; top: 0; z-index: 30 }
+.topo .faixa { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px }
+.marca { font-weight: 700; font-size: 20px; color: var(--tinta-escura); text-decoration: none; margin: 0 }
+.marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 900 }
+.marca span:not(.arco) { font-weight: 700; color: var(--apagado) }
+.arco { display: inline-flex }
+.topo nav { display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 16px }
+.topo nav a:not(.botao), .link-sair { color: var(--grafite); text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; padding: 0 }
+.topo nav a:not(.botao):hover, .link-sair:hover { color: var(--tinta); text-decoration: underline }
+
+/* botões */
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--coral-d); color: #fff; border: 2px solid var(--coral-d);
+  font: 900 17px/1 "Nunito", sans-serif; padding: 15px 26px; min-height: 52px; border-radius: 999px; text-decoration: none; cursor: pointer }
+.botao:hover { background: #A93A22; border-color: #A93A22 }
+.botao.contorno { background: #fff; color: var(--tinta); border-color: var(--tinta) }
+.botao.contorno:hover { background: var(--creme) }
+.botao.pequeno { padding: 10px 18px; min-height: 42px; font-size: 15px }
+.botao.cheio { width: 100% }
+.botao[disabled] { opacity: .6; cursor: wait }
+
+/* abertura */
+.abertura { padding: 64px 0 72px; border-bottom: 1px solid #EFE6D8 }
+.abertura-grade { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center }
+.abertura h1 { font-size: clamp(38px, 4.6vw, 58px); letter-spacing: -.02em; line-height: 1.05 }
+.abertura .lead { font-size: 20px; margin-top: 22px; max-width: 34em }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px }
+.nota { color: var(--apagado); font-size: 15px; margin-top: 18px; max-width: 34em }
+
+/* a folha de planejamento */
+.folha { margin: 0; position: relative; background-color: var(--papel);
+  background-image: linear-gradient(to right, transparent 63px, var(--margem) 63px, var(--margem) 65px, transparent 65px),
+                    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--linha) - 1px), var(--pauta) calc(var(--linha) - 1px), var(--pauta) var(--linha));
+  border: 1px solid #EFE6D8; border-radius: 4px; padding: 18px 26px 18px 82px;
+  box-shadow: 0 1px 0 #EFE6D8, 0 22px 44px -24px rgba(27, 58, 87, .30); transform: rotate(-.6deg) }
+.folha::before { content: ""; position: absolute; left: 22px; top: 28px; bottom: 28px; width: 14px;
+  background: radial-gradient(circle, #E7EBF0 5px, transparent 6px) 0 0 / 14px 68px repeat-y }
+.folha-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: calc(var(--linha) * 2) }
+.folha-titulo { font-size: 34px; color: var(--verde); margin: 0; line-height: 1 }
+.trilha-troca { display: inline-flex; border: 2px solid var(--verde); border-radius: 999px; overflow: hidden; background: #fff }
+.trilha-troca button { border: 0; background: transparent; color: var(--verde); font: 700 14px/1 "Nunito", sans-serif; padding: 9px 12px; cursor: pointer }
+.trilha-troca button[aria-pressed="true"] { background: var(--verde); color: #fff }
+.dias { list-style: none; margin: 0; padding: 0 }
+.dias li { display: grid; grid-template-columns: 54px 1fr; column-gap: 14px; min-height: calc(var(--linha) * 2); align-items: center; padding: 2px 0 }
+.dia { font-weight: 700; font-size: 14px; color: var(--apagado) }
+.aula { font-family: "Caveat", cursive; font-weight: 600; font-size: 27px; line-height: 1.05; color: var(--tinta-escura) }
+.codigos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px }
+.codigo { font-size: 13px; font-weight: 700; color: var(--grafite); background: linear-gradient(transparent 18%, var(--marca-texto) 18%, var(--marca-texto) 88%, transparent 88%); padding: 0 3px }
+.folha-rodape { color: var(--apagado); font-size: 14px; min-height: var(--linha); display: flex; align-items: center }
+
+/* blocos */
+.bloco { padding: 76px 0 }
+.bloco.cinza { background: var(--cinza) }
+.sumario-grade { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start }
+.sumario-grade p { max-width: 32em; margin-top: 14px }
+.trilha-atual { color: var(--apagado); font-size: 15px }
+.sumario { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta-escura) }
+.sumario li { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #EFE6D8 }
+.sumario b { color: var(--tinta-escura); font-size: 18px }
+.sumario span { display: block; color: var(--apagado); font-size: 15px; margin-top: 2px }
+.sumario .pag { font-variant-numeric: tabular-nums; font-weight: 900; color: var(--margem); white-space: nowrap }
+
+.duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 }
+.duas-colunas > div { padding: 4px 48px 0 0 }
+.duas-colunas > div + div { padding: 4px 0 0 48px; border-left: 2px solid var(--margem) }
+.sub { color: var(--verde); font-weight: 700; margin-top: 8px }
+.lista { margin: 14px 0 0; padding-left: 1.1em }
+.lista li { margin: 6px 0 }
+.cal-titulo { font-size: 24px; margin-top: 64px }
+.cal { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #E6DDD0 }
+.cal li { padding: 14px 16px 0 0; font-weight: 700; color: var(--tinta-escura) }
+.cal small { display: block; font-weight: 400; color: var(--apagado); font-size: 15px }
+.cal .ok small { color: var(--verde) }
+
+/* planos */
+.intro-planos { color: var(--apagado); margin-top: 10px; max-width: 40em }
+.planos { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px; margin-top: 30px; align-items: stretch }
+.plano { border: 1px solid #E6DDD0; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; background: #fff }
+.plano h3 { font-size: 22px }
+.preco { font-size: 44px; font-weight: 900; color: var(--tinta-escura); margin-top: 10px; line-height: 1; font-variant-numeric: tabular-nums }
+.preco small { font-size: 17px; font-weight: 700; color: var(--apagado) }
+.plano .obs { color: var(--apagado); font-size: 15px; margin-top: 8px }
+.plano ul { margin: 18px 0 22px; padding-left: 1.1em; font-size: 16px }
+.plano ul li { margin: 5px 0 }
+.plano .acao { margin-top: auto; display: grid; gap: 10px }
+.plano.fundadora { border: 2px solid var(--verde); position: relative;
+  background: var(--creme) }
+.etiqueta { position: absolute; top: -15px; left: 24px; background: var(--amarelo); color: var(--grafite); font-weight: 700; font-size: 14px; padding: 5px 10px; border-radius: 4px }
+.vagas { margin-top: 14px; font-weight: 900; color: var(--verde) }
+.escolha { display: flex; flex-wrap: wrap; border: 2px solid var(--verde); border-radius: 999px; overflow: hidden; margin-top: 16px; background: #fff }
+.escolha button { flex: 1; border: 0; background: transparent; color: var(--verde); font: 700 14px/1 "Nunito", sans-serif; padding: 10px 6px; cursor: pointer }
+.escolha button + button { border-left: 1px solid #BFDCD7 }
+.escolha button[aria-pressed="true"] { background: var(--verde); color: #fff }
+
+/* área da assinante */
+.area-cab p { color: var(--apagado); margin-top: 10px; max-width: 40em }
+.area-trilhas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 26px }
+.area-trilhas h3 { font-size: 22px; display: flex; align-items: center; gap: 10px }
+.selo { font-size: 13px; font-weight: 800; color: #fff; background: var(--verde); padding: 2px 8px; border-radius: 4px }
+.semana { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid #EFE6D8 }
+.semana h4 { font-size: 18px }
+.semana p { color: var(--apagado); font-size: 15px; margin: 4px 0 0 }
+
+/* dúvidas */
+.faq { margin-top: 20px; border-top: 2px solid var(--tinta-escura) }
+.faq details { border-bottom: 1px solid #E6DDD0; padding: 4px 0 }
+.faq summary { cursor: pointer; font-weight: 700; color: var(--tinta-escura); padding: 14px 0 }
+.faq p { color: var(--grafite); padding-bottom: 10px }
+
+/* rodapé */
+.rodape { border-top: 1px solid #EFE6D8; padding: 36px 0 }
+.rodape .faixa { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap }
+.rodape nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px }
+.rodape nav a { color: var(--apagado) }
+
+/* compra (janela) */
+.veu { position: fixed; inset: 0; background: rgba(27, 58, 87, .35); z-index: 50; display: grid; place-items: center; padding: 18px }
+.caixa { background: #fff; border-radius: 8px; width: min(540px, 100%); max-height: 92vh; overflow: auto; padding: 30px; position: relative; box-shadow: 0 24px 60px -20px rgba(27, 58, 87, .45) }
+.caixa h2 { font-size: 26px; padding-right: 40px }
+.caixa .valor { font-weight: 700; margin: 8px 0 0 }
+.fechar { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E6DDD0; background: #fff; font-size: 22px; cursor: pointer; color: var(--grafite) }
+.campo { display: block; margin-top: 18px }
+.campo span { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px }
+.campo input { width: 100%; font: 400 18px "Nunito", sans-serif; color: var(--grafite); padding: 13px 14px; border-radius: 8px; border: 2px solid #D9CFC0 }
+.campo input:focus { outline: none; border-color: var(--tinta); box-shadow: 0 0 0 4px #DDF1EE }
+.msg { min-height: 1.4em; margin-top: 10px; font-weight: 700; color: #B3261E }
+.msg.ok { color: #1E6B45 }
+.pequena { font-size: 14px; color: var(--apagado); margin-top: 8px }
+.demo-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 45; max-width: calc(100% - 20px); background: var(--tinta); color: #fff; border-radius: 999px;
+  padding: 8px 8px 8px 16px; display: flex; gap: 10px; align-items: center; font-size: 14px }
+.demo-bar button { border: 0; border-radius: 999px; background: var(--amarelo); color: var(--grafite); font-weight: 700; padding: 8px 12px; cursor: pointer }
+
+@media (max-width: 900px) {
+  .abertura { padding: 36px 0 48px }
+  .abertura-grade, .sumario-grade { grid-template-columns: 1fr; gap: 36px }
+  .folha { transform: none; padding: 14px 16px 14px 58px; background-image: linear-gradient(to right, transparent 43px, var(--margem) 43px, var(--margem) 45px, transparent 45px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--linha) - 1px), var(--pauta) calc(var(--linha) - 1px), var(--pauta) var(--linha)) }
+  .folha::before { left: 12px }
+  .folha-titulo { font-size: 28px }
+  .dias li { grid-template-columns: 40px 1fr }
+  .aula { font-size: 24px }
+  .planos, .area-trilhas, .duas-colunas { grid-template-columns: 1fr }
+  .duas-colunas > div, .duas-colunas > div + div { padding: 0 }
+  .duas-colunas > div + div { border-left: 0; border-top: 2px solid var(--margem); margin-top: 32px; padding-top: 28px }
+  .cal { grid-template-columns: 1fr 1fr; row-gap: 14px }
+  .topo nav > a:not(.botao) { display: none }
+  .topo nav { gap: 14px }
+  .topo .marca { font-size: 17px; gap: 8px; flex-wrap: wrap; line-height: 1.1 }
+  .topo .marca span:not(.arco) { display: block; width: 100%; font-size: 13px; padding-left: 52px; margin-top: -4px }
+  .bloco { padding: 56px 0 }
+  .semana { grid-template-columns: 1fr }
+}

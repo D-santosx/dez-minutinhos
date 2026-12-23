@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mmrixquswdkephehkozg.supabase.co wss://mmrixquswdkephehkozg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano Professora 10 minutinhos — planejamento semanal pronto e alinhado à BNCC</title>
+<meta name="description" content="Planejamento semanal completo para Pré-escola (4 e 5 anos) e Alfabetização (1º e 2º ano): 5 aulas com passo a passo, códigos da BNCC, atividades prontas, sondagem e ficha de acompanhamento.">
+<meta property="og:title" content="Plano Professora 10 minutinhos">
+<meta property="og:description" content="Seu planejamento da semana, pronto e alinhado à BNCC.">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="icon" href="assets/foto-perfil.png">
+<link rel="preload" href="assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/caveat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/professora.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="faixa">
+    <a class="marca" href="./"><span class="arco" aria-hidden="true"></span>10 minutinhos <span>para professoras</span></a>
+    <nav aria-label="Principal">
+      <a href="#dentro">O que vem</a>
+      <a href="#planos">Planos</a>
+      <span id="nav-conta"><a href="entrar.html?volta=professora">Entrar</a></span>
+      <a class="botao pequeno" href="#planos">Assinar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="abertura">
+    <div class="faixa abertura-grade">
+      <div class="abertura-texto">
+        <h1>Segunda-feira com a semana inteira planejada.</h1>
+        <p class="lead">Todo sábado chega a semana seguinte, completa: cinco aulas com passo a passo e tempo de cada momento, os códigos da BNCC, atividades prontas para imprimir, uma história original e a ficha de acompanhamento da turma.</p>
+        <div class="acoes">
+          <a class="botao" href="#planos">Ver os planos</a>
+          <a class="botao contorno" href="#area" id="cta-amostra">Baixar a amostra grátis</a>
+        </div>
+        <p class="nota">Pré-escola (4 e 5 anos) e Alfabetização (1º e 2º ano). Pagamento pelo Mercado Pago, com garantia de 7 dias.</p>
+      </div>
+
+      <figure class="folha" aria-label="Exemplo de planejamento: Semana 1">
+        <div class="folha-topo">
+          <p class="mao folha-titulo">Semana 1 — Quem sou eu?</p>
+          <div class="trilha-troca" role="group" aria-label="Ver a trilha">
+            <button type="button" data-trilha="pre" aria-pressed="true">Pré-escola</button>
+            <button type="button" data-trilha="alfa" aria-pressed="false">Alfabetização</button>
+          </div>
+        </div>
+        <ol class="dias" id="dias"></ol>
+        <figcaption class="folha-rodape" id="folha-rodape"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloco" id="area" hidden>
+    <div class="faixa" id="area-box"></div>
+  </section>
+
+  <section class="bloco" id="dentro">
+    <div class="faixa sumario-grade">
+      <div>
+        <h2>O que vem dentro de cada semana</h2>
+        <p>Este é o sumário do PDF da Semana 1, na ordem em que você vai usar. Tudo funciona em preto e branco, em papel A4 comum.</p>
+        <p class="trilha-atual" id="sumario-trilha"></p>
+      </div>
+      <ol class="sumario" id="sumario"></ol>
+    </div>
+  </section>
+
+  <section class="bloco cinza">
+    <div class="faixa duas-colunas">
+      <div>
+        <h2>Trilha Pré-escola</h2>
+        <p class="sub">4 e 5 anos • campos de experiências • códigos EI03</p>
+        <ul class="lista">
+          <li>Rotina completa de um dia na Educação Infantil</li>
+          <li>Aulas organizadas pelos campos de experiências</li>
+          <li>Brincadeiras, histórias e cartazes da turma</li>
+          <li>Ficha de observação, sem nota, como pede a etapa</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Trilha Alfabetização</h2>
+        <p class="sub">1º e 2º ano • 6 e 7 anos • códigos EF01, EF12 e EF15</p>
+        <ul class="lista">
+          <li>Português, Matemática, Ciências, História, Geografia e Arte integrados</li>
+          <li>Sondagem de escrita com as hipóteses explicadas</li>
+          <li>Atividades de alfabetização com gabarito</li>
+          <li>Adaptação para o 2º ano em todas as aulas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faixa">
+      <h2 class="cal-titulo">Próximas semanas</h2>
+      <ol class="cal" id="calendario"></ol>
+    </div>
+  </section>
+
+  <section class="bloco" id="planos">
+    <div class="faixa">
+      <h2>Planos</h2>
+      <p class="intro-planos">Cada trilha pode ser assinada separada. Quem dá aula nas duas etapas, ou coordena, leva as duas juntas.</p>
+      <div id="planos-prof"></div>
+    </div>
+  </section>
+
+  <section class="bloco cinza">
+    <div class="faixa estreita">
+      <h2>Dúvidas</h2>
+      <div class="faq">
+        <details><summary>O material é alinhado à BNCC?</summary><p>Sim. Cada aula traz os códigos e os objetivos da Base Nacional Comum Curricular, homologada pelo MEC, da etapa da sua turma. Nas aulas, os objetivos aparecem resumidos com nossas palavras; o texto integral está no documento oficial, em basenacionalcomum.mec.gov.br.</p></details>
+        <details><summary>Qual trilha eu escolho?</summary><p>Pré-escola é para turmas de 4 e 5 anos (Educação Infantil). Alfabetização é para o 1º e o 2º ano do Ensino Fundamental. Cada trilha pode ser assinada separada. Quem trabalha com as duas etapas, ou coordena, pode levar as duas juntas no plano Fundadora ou no plano Escola.</p></details>
+        <details><summary>Quando chegam as semanas?</summary><p>A Semana 1 de cada trilha já está liberada. As semanas 2, 3 e 4 entram até 10 de janeiro, antes do planejamento das escolas. Depois, a semana seguinte chega todo sábado, para você planejar com calma antes da segunda-feira. Tudo o que já foi publicado fica disponível enquanto a assinatura estiver ativa.</p></details>
+        <details><summary>Posso usar com a minha turma?</summary><p>Pode. Os planos individuais são para uso da professora assinante com as turmas dela. O plano Escola permite o uso por até 10 professoras da mesma unidade. Não é permitido revender nem compartilhar os arquivos fora desses casos.</p></details>
+        <details><summary>Preciso de impressora colorida?</summary><p>Não. Tudo funciona em preto e branco, em papel A4 comum. Os cartazes podem ser ampliados em A3 ou copiados no papel pardo.</p></details>
+        <details><summary>Como funciona o plano Fundadora?</summary><p>É a oferta de lançamento: 100 vagas, disponíveis até 31 de março de 2027, o que acabar primeiro. Você escolhe uma trilha por R$ 197 por ano, ou as duas por R$ 297 por ano, e esse valor fica mantido nas renovações enquanto a assinatura continuar ativa. As três opções dividem as mesmas 100 vagas. Quando as vagas ou o prazo acabarem, o plano sai da página.</p></details>
+        <details><summary>Posso cancelar?</summary><p>Pode, quando quiser, pelo Mercado Pago. Você continua com acesso até o fim do período já pago.</p></details>
+        <details><summary>Tem garantia?</summary><p>Sim: 7 dias. Se não gostar, devolvemos o valor. Antes de assinar, você também pode baixar a amostra grátis.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="faixa">
+    <p class="marca"><span class="arco" aria-hidden="true"></span>10 minutinhos <span>para professoras</span></p>
+    <nav aria-label="Rodapé"><a href="./">Para famílias</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="https://www.instagram.com/dez.minutinhos/">Instagram</a></nav>
+  </div>
+</footer>
+
+<script type="module" src="assets/professora.js"></script>
+</body>
+</html>

@@ -2,208 +2,125 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://raw.githubusercontent.com; connect-src 'self' https://mmrixquswdkephehkozg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mmrixquswdkephehkozg.supabase.co wss://mmrixquswdkephehkozg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10 minutinhos em casa — atividades pra imprimir pra crianças de 3 a 6 anos</title>
-<meta name="description" content="Kits de atividades pra imprimir: férias, alfabetização, colorir e rotina. Combo com os 4 kits por R$ 47 ou kit grátis com 10 atividades.">
-<meta property="og:title" content="10 minutinhos em casa">
-<meta property="og:description" content="Atividades de 10 minutinhos pra imprimir. Combo com 4 kits por R$ 47 ou kit grátis.">
-<meta property="og:image" content="https://d-santosx.github.io/dez-minutinhos/ferias/ferias-p1.png">
-<link rel="icon" href="foto-perfil.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  :root{--navy:#1B3A57;--cream:#FFF7EC;--coral:#E05C3D;--coral-d:#C2452A;--yellow:#F2B705;--teal:#178C80;--teal-d:#0F6159;--wa:#128C4A}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--navy)}
-  main{max-width:600px;margin:0 auto;padding:0 18px 90px}
-  section{margin-top:34px}
-  h1{font-size:38px;line-height:1.04;font-weight:900;margin:14px 0 10px;text-align:center}
-  h2{font-size:28px;line-height:1.1;font-weight:900;margin:0 0 8px;text-align:center}
-  .lead{font-size:18px;line-height:1.45;font-weight:700;text-align:center;margin:0 0 18px}
-  .sub{font-size:16px;font-weight:700;text-align:center;color:#4A6076;margin:0 0 16px;line-height:1.4}
-  .hero{padding-top:28px;text-align:center}
-  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;border:0;border-radius:999px;background:var(--coral-d);color:#fff;font:inherit;font-size:19px;font-weight:900;padding:16px;text-decoration:none;min-height:54px;cursor:pointer;text-align:center}
-  .btn.wa{background:var(--wa)}
-  .btn.ghost{background:#fff;color:var(--navy);border:3px solid var(--navy)}
-  .btn.teal{background:var(--teal-d)}
-  .perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
-  .perk{background:#fff;border-radius:18px;padding:14px;font-size:15px;font-weight:800;line-height:1.3;display:flex;gap:10px;align-items:center}
-  .perk svg{flex:none}
-  .combo{background:#fff;border:5px solid var(--yellow);border-radius:26px;padding:26px 18px 22px;position:relative;margin-top:18px}
-  .combo .ribbon{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--navy);font-weight:900;font-size:14px;padding:6px 16px;border-radius:999px;white-space:nowrap}
-  .covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 16px}
-  .covers img{width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(27,58,87,.18);background:#fff}
-  ul.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  ul.check li{display:flex;gap:10px;font-size:16px;font-weight:700;line-height:1.4}
-  .ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal-d);color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
-  .price{text-align:center;margin-top:18px}
-  .price .from{font-size:16px;font-weight:800;color:#4A6076}
-  .price .now{font-size:56px;font-weight:900;line-height:1;margin:4px 0}
-  .price .save{display:inline-block;background:#E6F4F1;color:var(--teal-d);font-weight:900;font-size:15px;padding:6px 12px;border-radius:999px}
-  .compare{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;font-weight:700}
-  .compare td{padding:9px 6px;border-bottom:1px solid #E3E8ED}
-  .compare td:last-child{text-align:right;white-space:nowrap}
-  .compare tr.tot td{font-weight:900;border-bottom:0}
-  .prod{background:#fff;border-radius:22px;padding:16px;margin-top:14px}
-  .prod .top{display:flex;gap:14px;align-items:center}
-  .prod .top img{width:92px;flex:none;border-radius:8px;box-shadow:0 2px 8px rgba(27,58,87,.15);background:#fff}
-  .prod h3{margin:0;font-size:20px;font-weight:900;line-height:1.15}
-  .prod p{margin:4px 0 0;font-size:14px;font-weight:700;line-height:1.4;color:#4A6076}
-  .prod .pr{font-size:24px;font-weight:900;margin-top:6px}
-  .prod .mini{display:flex;gap:8px;margin-top:12px}
-  .prod .mini img{width:calc(50% - 4px);border-radius:6px;border:1px solid #E3E8ED;background:#fff}
-  .steps{display:grid;gap:10px;margin-top:14px}
-  .step{background:#fff;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:16px;font-weight:800;line-height:1.35}
-  .step b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--coral-d);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
-  .card{background:#fff;border-radius:22px;padding:22px 18px}
-  label{display:block;font-size:15px;font-weight:800;margin:14px 0 6px}
-  input[type=text],input[type=email],select{width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--navy);padding:13px 14px;border:2px solid #D5DCE2;border-radius:14px;background:#fff}
-  input:focus,select:focus{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--navy)}
-  .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px}
-  .chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--teal-d)}
-  .chk label{margin:0;font-size:14px;font-weight:700;line-height:1.4}
-  .msg{margin-top:12px;font-size:15px;font-weight:800;color:var(--coral-d);min-height:1em}
-  .faq details{background:#fff;border-radius:16px;padding:14px 16px;margin-top:10px}
-  .faq summary{font-weight:900;font-size:16px;cursor:pointer}
-  .faq p{margin:8px 0 0;font-size:15px;font-weight:600;line-height:1.45}
-  .fine{font-size:13px;font-weight:600;line-height:1.45;color:#4A6076;text-align:center;margin-top:18px}
-  .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;z-index:10}
-  .sticky span{color:#fff;font-weight:900;font-size:15px;line-height:1.2}
-  .sticky a{background:var(--wa);color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:12px 18px;border-radius:999px;white-space:nowrap;min-height:44px}
-  [hidden]{display:none!important}
-</style>
+<title>Clube 10 minutinhos — atividades pra imprimir pra crianças de 3 a 6 anos</title>
+<meta name="description" content="Brincadeiras sem papel, historinhas, dicas e centenas de atividades em PDF pra crianças de 3 a 6 anos. Um kit novo toda semana. Menos tela, mais brincadeira.">
+<meta property="og:title" content="Clube 10 minutinhos em casa">
+<meta property="og:description" content="Uma atividade de 10 minutinhos por dia. Menos tela, mais brincadeira.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="icon" href="assets/foto-perfil.png">
+<link rel="preload" href="assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/caveat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
+<header class="top" id="topo">
+  <div class="wrap">
+    <a class="brand" href="./" id="logo"><span id="logo-svg"></span><span>10 minutinhos<small>em casa</small></span></a>
+    <nav>
+      <a class="link opt" href="#biblioteca">Atividades</a>
+      <a class="link opt" href="#clube">O Clube</a>
+      <a class="link opt" href="#planos">Planos</a>
+      <a class="link opt" href="professora.html">Professoras</a>
+      <a class="link" href="entrar.html">Entrar</a>
+      <a class="btn sm" href="#planos">Assinar</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <div class="hero">
-    <svg width="170" height="94" viewBox="0 0 420 230" aria-hidden="true" style="display:block;margin:0 auto">
-      <path d="M20 220 A190 190 0 0 1 400 220" fill="none" stroke="#E05C3D" stroke-width="40"/>
-      <path d="M68 220 A142 142 0 0 1 352 220" fill="none" stroke="#F2B705" stroke-width="40"/>
-      <path d="M116 220 A94 94 0 0 1 304 220" fill="none" stroke="#178C80" stroke-width="40"/>
-    </svg>
-    <h1>Menos tela, mais brincadeira: atividades de 10&nbsp;minutinhos pra imprimir</h1>
-    <p class="lead">Pra crianças de 3 a 6 anos. É só imprimir e fazer junto, em casa, sem comprar material.</p>
-    <a class="btn" href="#combo">Ver o combo com 4 kits por R$ 47</a>
-    <a class="btn ghost" href="#gratis">Baixar 10 atividades grátis</a>
-  </div>
+  <section class="hero">
+    <div class="wrap grade-hero">
+      <div>
+        <h1 class="display">Menos tela,<br>mais brincadeira.</h1>
+        <p class="lead">Brincadeiras com o que já tem em casa, historinhas pra ler juntos, dicas e atividades em PDF. Uma ideia nova pra cada dia, pronta em 10 minutinhos, para crianças de 3 a 6 anos.</p>
+        <div class="ctas">
+          <a class="btn" href="#planos" id="cta-hero">Assinar o Clube</a>
+          <a class="btn ghost" href="entrar.html?gratis=1">Testar grátis: 10 atividades</a>
+        </div>
+        <div class="note">Pix ou cartão. Cancele quando quiser. Muita coisa nem precisa imprimir.</div>
+      </div>
+      <figure class="folha" aria-label="Exemplo de uma semana no Clube">
+        <p class="mao folha-titulo">Nossa semana no Clube</p>
+        <ol class="dias" id="dias"></ol>
+        <figcaption class="folha-rodape" id="stats"></figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <div class="perks">
-    <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C2452A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>10 minutinhos por atividade</div>
-    <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0F6159" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M4 4l16 16"/></svg>Sem tela e sem bagunça</div>
-    <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1B3A57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Imprime em casa, quantas vezes quiser</div>
-    <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C2452A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Recebe o PDF na hora</div>
-  </div>
-
-  <section id="natal">
-    <div class="combo" style="border-color:#C2452A">
-      <span class="ribbon" style="background:#C2452A;color:#fff">Especial de Natal</span>
-      <div class="prod" style="padding:0;margin:0"><div class="top"><img src="ferias/capa-natal.png" alt="Capa do Natal pra colorir">
-        <div><h3 style="font-size:24px">Natal pra colorir</h3><p>20 desenhos de Natal, uma página pra desenhar o presente dos sonhos e cartões pra pintar e dar pros avós. 24 páginas. Idade: 3 a 6 anos.</p><div class="pr">R$ 9,90</div></div></div>
-        <div class="mini"><img src="ferias/natal-p4.png" alt="Página de exemplo: Papai Noel pra colorir" loading="lazy"><img src="ferias/natal-p24.png" alt="Página de exemplo: cartões de Natal pra pintar" loading="lazy"></div>
-        <a class="btn wa" data-produto="natal" href="#">Quero o de Natal agora</a>
-        <p style="text-align:center;margin-top:12px;font-weight:800;color:#1B3A57">Ou leve de presente comprando o combo até 25/12 👇</p>
+  <section class="bloco alt">
+    <div class="wrap">
+      <div class="cab"><h2 class="h2">Como funciona</h2></div>
+      <div class="passos">
+        <div class="passo"><div class="n">1</div><h3>Escolha</h3><p>Filtre pela idade e pelo que quer trabalhar: letras, números, atenção, coordenação, colorir.</p></div>
+        <div class="passo"><div class="n">2</div><h3>Brinque, leia ou baixe</h3><p>Brincadeiras sem papel e historinhas direto do celular. As atividades em PDF ficam salvas pra imprimir quando der.</p></div>
+        <div class="passo"><div class="n">3</div><h3>Brinque junto</h3><p>Cada página traz uma dica pro adulto. Em 10 minutinhos a atividade está feita e a criança, orgulhosa.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="combo">
-    <h2>Combo completo: os 4 kits</h2>
-    <p class="sub">Tudo o que a gente já criou, num pagamento só.</p>
-    <div class="combo">
-      <span class="ribbon">Melhor custo • economize R$ 21,60</span>
-      <div class="covers">
-        <img src="ferias/ferias-p1.png" alt="Capa do Kit de Férias">
-        <img src="ferias/capa-abc.png" alt="Capa do Alfabetização Brincando">
-        <img src="ferias/capa-colorir.png" alt="Capa do Livro de colorir">
-        <img src="ferias/capa-rotina.png" alt="Capa do Quadro de rotina">
-      </div>
-      <ul class="check">
-        <li><span class="ck">✓</span>127 páginas de atividades, desenhos e quadros pra imprimir</li>
-        <li><span class="ck">✓</span>Meses de brincadeira: 30 dias de férias, 26 letras, 30 desenhos e a rotina da casa</li>
-        <li><span class="ck">✓</span>Serve dos 3 aos 6 anos: cresce junto com a criança</li>
-        <li><span class="ck">✓</span>Trabalha coordenação, atenção, números e o começo da leitura</li>
-        <li><span class="ck">✓</span>Você economiza R$ 21,60 em relação a comprar um por um</li>
-        <li><span class="ck" style="background:#C2452A">★</span><b>Até 25/12: o Natal pra colorir vai de presente no combo</b></li>
-      </ul>
-      <table class="compare">
-        <tr><td>Kit de Férias (34 páginas)</td><td>R$ 19,90</td></tr>
-        <tr><td>Alfabetização Brincando (56 páginas)</td><td>R$ 27,90</td></tr>
-        <tr><td>Livro de colorir (32 páginas)</td><td>R$ 12,90</td></tr>
-        <tr><td>Quadro de rotina (5 páginas)</td><td>R$ 7,90</td></tr>
-        <tr class="tot"><td>Comprando separado</td><td>R$ 68,60</td></tr>
-      </table>
-      <div class="price">
-        <div class="from">No combo, os 4 kits saem por</div>
-        <div class="now">R$ 47</div>
-        <span class="save">+ Natal pra colorir de presente até 25/12</span><div style="margin-top:8px;font-size:14px;font-weight:800;color:#4A6076">Pix ou cartão • PDF no seu e-mail na hora</div>
-      </div>
-      <a class="btn wa" data-produto="combo" href="#">Quero o combo agora</a>
+  <section class="bloco" id="biblioteca">
+    <div class="wrap">
+      <div class="cab"><h2 class="h2">Dá uma espiada no que tem lá dentro</h2>
+        <p class="lead">Tudo original, criado pela gente, sem personagem de desenho. E cresce toda semana.</p></div>
+      <div class="chips scroll" id="chips-hab" role="group" aria-label="Filtrar por habilidade" style="margin-bottom:20px"></div>
+      <div class="grade" id="vitrine"></div>
+      <div style="text-align:center;margin-top:28px"><a class="btn teal" href="entrar.html?gratis=1">Abrir as 10 atividades grátis</a></div>
     </div>
   </section>
 
-  <section id="kits">
-    <h2>Prefere um kit só?</h2>
-    <p class="sub">Escolha o que combina com o momento da sua família.</p>
-    <div id="produtos"></div>
-  </section>
-
-  <section id="gratis">
-    <h2>Ainda não conhece? Comece pelo grátis</h2>
-    <p class="sub">10 atividades de 10 minutinhos pra imprimir hoje mesmo.</p>
-    <div class="card">
-      <form id="f" novalidate>
-        <label for="nome">Seu nome</label>
-        <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="80" required>
-        <label for="email">Seu e-mail</label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required>
-        <label for="idade">Idade da criança</label>
-        <select id="idade" name="idade">
-          <option value="3 a 4 anos">3 a 4 anos</option>
-          <option value="5 a 6 anos">5 a 6 anos</option>
-          <option value="Outra idade">Outra idade</option>
-        </select>
-        <div class="chk"><input id="ok" type="checkbox" required><label for="ok">Quero receber por e-mail atividades e novidades do 10 minutinhos em casa. Posso sair quando quiser.</label></div>
-        <button class="btn teal" id="b" type="submit">Quero o kit grátis</button>
-        <div class="msg" id="m" role="alert"></div>
-      </form>
-      <div id="done" hidden style="text-align:center">
-        <svg width="60" height="60" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0F6159"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3 id="doneTitle" style="font-size:24px;font-weight:900;margin:6px 0">Pronto, seu kit chegou!</h3>
-        <a class="btn teal" href="https://raw.githubusercontent.com/D-santosx/dez-minutinhos/main/kit/kit-gratis-10-minutinhos.pdf" download>Baixar o kit grátis (PDF)</a>
-        <p class="sub" style="margin-top:16px">Gostou? O combo com os 4 kits sai por R$ 47.</p>
-        <a class="btn wa" data-produto="combo" href="#">Quero o combo agora</a>
+  <section class="bloco alt" id="clube">
+    <div class="wrap">
+      <div class="clube-grade">
+        <div class="cab"><h2 class="h2">Dentro do Clube</h2>
+          <p class="lead">Uma área só da sua família, no celular ou no computador.</p></div>
+        <dl class="recursos-lista">
+          <div><dt>Atividade do dia</dt><dd>Ao abrir, já aparece uma sugestão escolhida pra idade do seu filho. Sem pensar, sem procurar.</dd></div>
+          <div><dt>Kit novo toda semana</dt><dd>Toda segunda chega um tema novo: animais, números, Páscoa, Dia das Mães, festa junina.</dd></div>
+          <div><dt>Historinhas</dt><dd>Histórias curtinhas pra ler antes de dormir, com uma pergunta no final pra conversar.</dd></div>
+          <div><dt>Trilhas</dt><dd>Sequências que ficam mais difíceis aos poucos: do traçado às letras, do contar ao somar.</dd></div>
+          <div><dt>Progresso e favoritos</dt><dd>Marque o que já fizeram, guarde as preferidas e veja a coleção crescer.</dd></div>
+          <div><dt>Dicas com fonte</dt><dd>Sono, telas, birra, rotina: dicas curtas, sempre com a fonte, de pediatria e da OMS.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>Como funciona a compra</h2>
-    <div class="steps">
-      <div class="step"><b>1</b>Escolha o combo ou o kit que você quer</div>
-      <div class="step"><b>2</b>Toque no botão e preencha nome e e-mail</div>
-      <div class="step"><b>3</b>Pague por Pix ou cartão</div>
-      <div class="step"><b>4</b>Receba o PDF no e-mail na hora e imprima quantas vezes quiser</div>
+  <section class="bloco" id="planos">
+    <div class="wrap">
+      <div class="cab"><h2 class="h2">Planos</h2><p class="lead">Tudo liberado, por menos que um lanche.</p></div>
+      <div class="planos" id="planos-box"></div>
+      <div class="avulsos" id="avulsos"></div>
     </div>
   </section>
 
-  <section class="faq">
-    <h2>Dúvidas</h2>
-    <details><summary>Pra que idade são os kits?</summary><p>De 3 a 6 anos. Os menores fazem com mais ajuda; os maiores, quase sozinhos. A alfabetização funciona melhor a partir dos 4.</p></details>
-    <details><summary>Precisa de impressora colorida?</summary><p>Não. Quase todas as páginas funcionam em preto e branco, em papel A4 comum.</p></details>
-    <details><summary>Posso imprimir mais de uma vez?</summary><p>Pode, quantas vezes quiser, pra uso da sua família. Só pedimos que não revenda nem compartilhe o arquivo.</p></details>
-    <details><summary>Como recebo depois de pagar?</summary><p>Na hora, por e-mail, assim que o pagamento é aprovado (no Pix leva segundos). Se não achar, olhe no spam ou em promoções.</p></details>
-    <details><summary>Sou professora, posso usar na escola?</summary><p>Manda uma mensagem no direct do <a href="https://ig.me/m/dez.minutinhos" style="color:#1B3A57;font-weight:900">@dez.minutinhos</a> que a gente explica as condições pra uso em sala.</p></details>
+  <section class="bloco alt">
+    <div class="wrap">
+      <div class="cab"><h2 class="h2">Dúvidas</h2></div>
+      <div class="faq">
+        <details><summary>Pra que idade é?</summary><p>De 3 a 6 anos. Dá pra filtrar por idade, e as atividades mais difíceis estão marcadas. A alfabetização é melhor a partir dos 4.</p></details>
+        <details><summary>Não tenho impressora. Serve pra mim?</summary><p>Serve. As brincadeiras sem papel, as historinhas e as dicas são feitas direto do celular, sem imprimir nada. As atividades em PDF você baixa e elas ficam salvas no celular: dá pra imprimir quando der, na papelaria, no trabalho ou na casa de alguém, e baixar de novo sempre que quiser.</p></details>
+        <details><summary>Preciso de impressora colorida?</summary><p>Não. Quase tudo funciona em preto e branco, em papel A4 comum.</p></details>
+        <details><summary>Como entro depois de pagar?</summary><p>Com o mesmo e-mail da compra. A gente manda um código por e-mail, sem senha pra decorar.</p></details>
+        <details><summary>Posso cancelar?</summary><p>Pode, quando quiser, direto no Mercado Pago ou na sua área. Você continua com acesso até o fim do período já pago.</p></details>
+        <details><summary>Tem garantia?</summary><p>Sim: 7 dias. Se não gostar, devolvemos o valor.</p></details>
+        <details><summary>Sou professora. Tem algo pra mim?</summary><p>Tem! O <a href="professora.html"><b>Plano Professora</b></a> traz o planejamento semanal completo, alinhado à BNCC, para Pré-escola e para o 1º e o 2º ano. O Clube da família é para uso em casa.</p></details>
+      </div>
+    </div>
   </section>
-
-  <p class="fine">Usamos seu nome e e-mail só pra falar sobre os kits do 10 minutinhos em casa. Não compartilhamos com ninguém.<br><a href="https://www.instagram.com/dez.minutinhos/" style="color:#1B3A57;font-weight:900">@dez.minutinhos</a></p>
 </main>
 
-<div class="sticky"><span>4 kits por R$ 47</span><a data-produto="combo" href="#">Comprar o combo</a></div>
+<footer class="rodape">
+  <div class="wrap">
+    <div class="brand"><span id="logo-svg-2"></span><span>10 minutinhos<small style="color:#C9D6E2">em casa</small></span></div>
+    <div><a href="professora.html">Para professoras</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="https://www.instagram.com/dez.minutinhos/">Instagram</a></div>
+  </div>
+</footer>
 
-<script src="assets/site.js" defer></script>
+<script type="module" src="assets/landing.js"></script>
 </body>
 </html>
