@@ -1,7 +1,7 @@
 import { DEMO, sessao, definirSenha, senhaVazada, LOGO } from "./api.js";
 document.getElementById("logo-svg").innerHTML = LOGO;
 const q = new URLSearchParams(location.search);
-const voltar = q.get("volta") === "professora" ? "professora.html" : "app.html#conta";
+const voltar = q.get("volta") === "professora" ? "professora.html" : q.get("volta") === "admin" ? "admin.html" : "app.html#conta";
 document.getElementById("voltar").href = voltar;
 const s = await sessao();
 if (!s) location.replace("entrar.html" + (q.get("volta") === "professora" ? "?volta=professora" : ""));
