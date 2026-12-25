@@ -54,7 +54,8 @@ document.getElementById("planos-box").innerHTML = `
     <div class="eq">cancele quando quiser</div>
     <ul>${vantagens.map((v) => `<li>${v}</li>`).join("")}</ul>
     <button class="btn navy full" data-plano="clube-mensal">Assinar mensal</button></div>`;
-document.getElementById("avulsos").innerHTML = `<h3>Prefere comprar um kit só? Fica seu pra sempre.</h3>` +
+// Kits avulsos saíram da página inicial em 25/12/2026: o foco é a assinatura do Clube.
+if (document.getElementById("avulsos")) document.getElementById("avulsos").innerHTML = `<h3>Prefere comprar um kit só? Fica seu pra sempre.</h3>` +
   ps.filter((p) => p.tipo === "avulso").map((p) => `<div class="avulso"><b>${esc(p.nome)}</b><span>${reais(p.preco_centavos)}</span>
     <button class="btn sm ghost" data-plano="${p.slug}">Comprar</button></div>`).join("");
 
